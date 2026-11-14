@@ -46,6 +46,11 @@ def ids_to_names(id_list,players):
             names.append(players[player_id]["full_name"])
     return names
 
+def get_matchups(league_id, week):
+    """return the list of matchups and scores for a week"""
+    response = requests.get(f"https://api.sleeper.app/v1/league/{league_id}/matchups/{week}")
+    return response.json()
+
 # league info
 league = get_league_info(LEAGUE_ID)
 scoring = league["scoring_settings"]
@@ -58,10 +63,8 @@ my_roster = get_my_roster(LEAGUE_ID, USER_ID)
 # general player info
 players = get_players(SPORT)
 
-
-print(json.dumps(ids_to_names(my_roster["players"], players), indent =2))
-
-
+if __name__ == "__main__":
+    print(json.dumps(get_matchups(LEAGUE_ID,1), indent = 2))
 
 
 
