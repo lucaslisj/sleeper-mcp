@@ -64,7 +64,9 @@ my_roster = get_my_roster(LEAGUE_ID, USER_ID)
 players = get_players(SPORT)
 
 if __name__ == "__main__":
-    print(json.dumps(get_matchups(LEAGUE_ID,1), indent = 2))
+    # print(json.dumps(get_matchups(LEAGUE_ID,1), indent = 2))
+    # print(json.dumps(scoring, indent = 2))
+    print(json.dumps(ids_to_names(my_roster["players"],players),indent = 2))
 
 
 
