@@ -222,3 +222,6 @@ __marimo__/
 
 players_cache.json
 .DS_Store
+
+# NBA stats cache
+cache/

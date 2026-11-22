@@ -1,0 +1,4 @@
+fastmcp
+nba_api
+pandas
+requests
