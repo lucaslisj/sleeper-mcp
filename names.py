@@ -1,5 +1,5 @@
 """this file contains the program to standardize names for ease of lookup and consistency across different
-platforms and programs (sleeper, nba api, etc)"""
+platforms (sleeper, nba api, etc)"""
 import unicodedata
 
 

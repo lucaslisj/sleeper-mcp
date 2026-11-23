@@ -2,6 +2,7 @@ import requests
 import json
 import os
 from config import USERNAME, USER_ID, LEAGUE_ID, SPORT, SEASON
+from names import normalize_name
 
 
 def get_league_info(league_id):
@@ -17,7 +18,8 @@ def get_my_roster(league_id,my_id):
     for roster in rosters:
         if roster["owner_id"] == str(my_id):
             return roster
-    return ("User not found in league")
+    return None
+
 
 def get_users(league_id):
     response = requests.get(f"https://api.sleeper.app/v1/league/{league_id}/users")
@@ -51,22 +53,55 @@ def get_matchups(league_id, week):
     response = requests.get(f"https://api.sleeper.app/v1/league/{league_id}/matchups/{week}")
     return response.json()
 
-# league info
-league = get_league_info(LEAGUE_ID)
-scoring = league["scoring_settings"]
-settings = league["settings"]
+def get_my_roster_names(league_id, my_id):
+    """given my league ID and my player ID, return a list of player names on my roster (not list of IDs)"""
+    my_roster = get_my_roster(league_id, my_id)
+    players = get_players(SPORT)
+    if my_roster is None:
+        return None
+    return ids_to_names(my_roster["players"],players)
 
-# roster info
-rosters = get_all_rosters(LEAGUE_ID)
-my_roster = get_my_roster(LEAGUE_ID, USER_ID)
+def get_all_roster_names(league_id):
+    """given the league ID, return a dictionary with the keys being team names (not team ID) and 
+    the values being a list of player names (not IDs)"""
+    rosters = get_all_rosters(league_id)
+    users = get_users(league_id)
+    players = get_players(SPORT)
 
-# general player info
-players = get_players(SPORT)
+    # step 1: owner_id -> team name, built once from users
+    team_names = {}
+    for user in users:
+        team_names[user["user_id"]] = user["metadata"].get("team_name", f"Team {user["display_name"]}")   # the team_name from metadata, or the display_name if there isn't one
+
+    # step 2: one pass over the rosters
+    table = {}
+    for roster in rosters:
+        team_name = team_names.get(roster["owner_id"], "Unowned")
+        table[team_name] = ids_to_names(roster["players"] , players)   # which part of the roster?
+
+    return table
 
 if __name__ == "__main__":
+    
+    # league info
+    league = get_league_info(LEAGUE_ID)
+    scoring = league["scoring_settings"]
+    settings = league["settings"]
+
+    # roster info
+    rosters = get_all_rosters(LEAGUE_ID)
+    my_roster = get_my_roster(LEAGUE_ID, USER_ID)
+
+    # general player info
+    players = get_players(SPORT)
+
+    # print(json.dumps(get_league_info(LEAGUE_ID), indent = 2))
+    # print(json.dumps(get_users(LEAGUE_ID), indent = 2))
+    print(json.dumps(get_all_roster_names(LEAGUE_ID), indent = 2))
+    # print(json.dumps(rosters,indent =2 ))
     # print(json.dumps(get_matchups(LEAGUE_ID,1), indent = 2))
     # print(json.dumps(scoring, indent = 2))
-    print(json.dumps(ids_to_names(my_roster["players"],players),indent = 2))
+    # print(json.dumps(get_my_roster_names(LEAGUE_ID,USER_ID),indent = 2))
 
 
 
