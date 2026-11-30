@@ -16,16 +16,20 @@ Tools included in the MCP framework are
 - league_rosters
   
 ## How it works
-
-- config.py keeps user specific details such as their username and fantasy league ID
-- sleeper.py reads all the relevant league info using the Sleeper API, giving us information about rosters, lineups, and scoring settings
-- nba.py uses the NBA API to get relevant box score and game info for players
-- stats.py contains the methods necessary for data analysis such as a basic z-score check to see how unusual a player's recent average is to their historical games, or a CUSUM test to see if a player's average has gradually shifted and when
-- analysis.py combines league specific info from sleeper.py, the box scores from nba.py, and the 
-methods in stats.py to answer questions fantasy managers may have about their league.
-- scoring.py contains the code to compute fantasy scores based on real world box scores
-- names.py is a data cleaning file that standardizes the names of all players into lowercase, simultaneously removing hyphens or special characters
-- server.py program hosts the FastMCP framework that wraps tools written in analysis.py into a format usable by Claude.
+```
+sleeper-mcp/
+├── server.py        # contains MCP tools exposed to Claude
+├── analysis.py      # combines data sources into answers
+├── stats.py         # z-score, CUSUM, shrinkage (pure math)
+├── scoring.py       # fantasy score calculation
+├── sleeper.py       # Sleeper API calls
+├── nba.py           # NBA API calls
+├── names.py         # name normalization
+├── config.example.py # user specific details like username and fantasy league ID
+├── requirements.txt 
+├── images/          # README screenshots
+└── LICENSE
+```
 
 ## Setup
 
@@ -51,17 +55,21 @@ Has KD been performing worse in the last 5 games compared to previous games?
 
 ## Limitations
 
-Some games may report fantasy scores that are slightly off due to technical fouls and flagrant fouls which are not reported in the NBA API.
+- Some games may report fantasy scores that are slightly off due to technical fouls and flagrant fouls which are not reported in the NBA API.
 
-Occasionally, Sleeper's reported box scores may differ from box scores reported from other sources such as the NBA API or ESPN (Anthony Davis on October 24th this year; Sleeper reports that he had 4 assists, while both the NBA API and ESPN report 5)
+- Occasionally, Sleeper's reported box scores may differ from box scores reported from other sources such as the NBA API or ESPN (Anthony Davis on October 24th 2026 against the Bulls; Sleeper reports that he had 4 assists, while both the NBA API and ESPN report 5)
+
+- Stats currently use this season only which is a small sample size as a benchmark
 
 ## Future Improvements
 
-Add relevant technical/flagrant foul box score data
+- Add relevant technical/flagrant foul box score data
 
-Include draft and weekly matchup information
+- Include draft and weekly matchup information
 
-Write more trade related tools in analysis.py. Right now, our framework does not fully understand how to value players under the Sleeper lock in format (each player counts one locked game per week), especially in 2 for 1 trades (having 1 good player is generally better in this format than having two mid tier players)
+- Include support for data from previous years
+
+- Write more trade related tools in analysis.py. Right now, our framework does not fully understand how to value players under the Sleeper lock in format (each player counts one locked game per week), especially in 2 for 1 trades (having 1 good player is generally better in this format than having two mid tier players). An example of a lopsided trade recommendation is included below:
 
 <img width="693" height="718" alt="Screenshot 2026-11-29 at 10 01 48 PM" src="https://github.com/user-attachments/assets/016bede7-6097-4b57-be77-c71e87ec4ada" />
 
