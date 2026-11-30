@@ -71,7 +71,7 @@ def get_all_roster_names(league_id):
     # step 1: owner_id -> team name, built once from users
     team_names = {}
     for user in users:
-        team_names[user["user_id"]] = user["metadata"].get("team_name", f"Team {user["display_name"]}")   # the team_name from metadata, or the display_name if there isn't one
+        team_names[user["user_id"]] = user["metadata"].get("team_name", f"Team {user['display_name']}")   # the team_name from metadata, or the display_name if there isn't one
 
     # step 2: one pass over the rosters
     table = {}
