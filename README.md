@@ -111,7 +111,10 @@ If the file already has content, add the "mcpServers" block inside the existing 
       ]
     }
 ```
-under the MCP category. 
+under the MCP category. It should look something like this
+
+<img width="550" height="166" alt="Screenshot 2026-11-30 at 4 49 24 PM" src="https://github.com/user-attachments/assets/1ad88673-c919-47fa-be5e-9557a4804abe" />
+
 
 7. Save and then fully quit out of Claude (cmd Q). Open a new chat and test by asking "who's on my roster?"
 
