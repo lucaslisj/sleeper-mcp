@@ -33,6 +33,92 @@ sleeper-mcp/
 
 ## Setup
 
+The prerequisites for the setup are Python 3.10 or higher, Git, and Claude Desktop
+
+### MacOS
+
+1. Clone a copy of this repo. You can do this by running 
+
+```bash
+git clone https://github.com/lucaslisj/sleeper-mcp.git
+cd sleeper-mcp
+```
+
+
+2. Get league ID from the sleeper app (hidden in the screenshot for the sake of privacy)
+
+<img width="320" height="690" alt="e672e00eb9cfd3526d88e634ad104a76" src="https://github.com/user-attachments/assets/a6551ac5-ea38-4beb-a5f0-96dbfcb31f2f" />
+<img width="320" height="690" alt="ae846aa1e0f00c726266d419ffa0c5ee" src="https://github.com/user-attachments/assets/7419451a-6daf-4224-95a2-2cc6c05e0b9a" />
+<img width="320" height="690" alt="f3b88c340fc10b5a2587f11059887714" src="https://github.com/user-attachments/assets/c76ea7ba-023e-477d-a48b-32c1bc7eae1e" />
+
+3. Visit https://api.sleeper.app/v1/league/{your_league_id}/users (be sure to replace {your_league_id} with the league id). Then, find your display name in the list, and copy the corresponding user_id
+
+4. Run 
+
+```bash
+cp config.example.py config.py
+```
+Then, in config.py, replace the placeholder values (league ID, user ID, username). Make sure to keep the quotation marks. 
+
+5. In terminal, run 
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+Then, run
+```bash
+which python
+```
+followed by
+```bash
+pwd
+```
+
+These outputs will be important for next step where we configure the MCP. The virtual environment (venv) must be active when running which python
+
+6. In Claude Desktop, go to settings -> desktop app -> extensions, and then select the "manage" option
+
+<img width="600" height="487" alt="Screenshot 2026-11-30 at 3 16 19 PM" src="https://github.com/user-attachments/assets/e1813779-f07a-445e-9d10-85287cba22a9" />
+
+Then select "edit config" under local MCP servers. Open the claude_desktop_config.json file, 
+
+<img width="600" height="487" alt="Screenshot 2026-11-30 at 3 17 37 PM" src="https://github.com/user-attachments/assets/c11bb6a1-1a6f-4287-a425-13d62bd888ee" />
+
+If the file already has content, add the "mcpServers" block inside the existing outer { }, with a comma separating it from its neighbors. If this is your first custom MCP configuration, paste in 
+
+
+```json
+{
+  "mcpServers": {
+    "sleeper-nba": {
+      "command": "<output of which python>",
+      "args": ["<output of pwd>/server.py"]
+    }
+  }
+}
+```
+
+ If you already have other MCP servers, add this into the existing "mcpServers": {...} block with a comma after the previous server. 
+
+```json
+"sleeper-nba": {
+      "command": "<output of which python>",
+      "args": [
+        "<output of pwd>/server.py"
+      ]
+    }
+```
+under the MCP category. 
+
+7. Save and then fully quit out of Claude (cmd Q). Open a new chat and test by asking "who's on my roster?"
+
+
+
+
+
 
 ## Example Questions
 
