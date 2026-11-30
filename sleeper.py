@@ -81,6 +81,18 @@ def get_all_roster_names(league_id):
 
     return table
 
+def get_all_draft_info(league_ID):
+    response = requests.get(f"https://api.sleeper.app/v1/league/{league_ID}/drafts")
+    return response.json()
+
+def get_specific_draft(draft_ID):
+    response = requests.get(f"https://api.sleeper.app/v1/draft/{draft_ID}")
+    return response.json()
+
+def get_picks_in_draft(draft_ID):
+    response = requests.get(f"https://api.sleeper.app/v1/draft/{draft_ID}/picks")
+    return response.json()
+
 if __name__ == "__main__":
     
     # league info
@@ -97,11 +109,13 @@ if __name__ == "__main__":
 
     # print(json.dumps(get_league_info(LEAGUE_ID), indent = 2))
     # print(json.dumps(get_users(LEAGUE_ID), indent = 2))
-    print(json.dumps(get_all_roster_names(LEAGUE_ID), indent = 2))
+    # print(json.dumps(get_all_roster_names(LEAGUE_ID), indent = 2))
     # print(json.dumps(rosters,indent =2 ))
     # print(json.dumps(get_matchups(LEAGUE_ID,1), indent = 2))
     # print(json.dumps(scoring, indent = 2))
     # print(json.dumps(get_my_roster_names(LEAGUE_ID,USER_ID),indent = 2))
+    print(json.dumps(get_all_draft_info(LEAGUE_ID), indent = 2))
+    print(json.dumps(get_picks_in_draft(1347233785715920896), indent = 2))
 
 
 

@@ -5,6 +5,7 @@ from nba import get_player_id, get_player_season_log, game_to_stat_line
 from sleeper import get_league_info
 from config import LEAGUE_ID
 from scoring import calc_fantasy_points
+from stats import zscore, shrunk_baseline, cusum
 import json
 
 SCORING = get_league_info(LEAGUE_ID)["scoring_settings"]
@@ -34,6 +35,7 @@ def get_last_n_games(player_name, n=5):
 
     average = sum(g["fpts"] for g in games) / len(games)
     return {"player": player_name, "games": games, "average": round(average, 1)}
+
 
 
 if __name__ == "__main__":
