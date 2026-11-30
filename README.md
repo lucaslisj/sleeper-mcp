@@ -1,6 +1,6 @@
 # Sleeper MCP 🏀
 
-Ask Claude about your Sleeper Fantasy Basketball League: rosters, recent form, who's hot or cold, and trade ideas
+Ask Claude about your Sleeper Fantasy Basketball League: rosters, recent form, who's hot or cold, and trade ideas.
 
 <img width="750" height="726" alt="Screenshot 2026-11-29 at 9 17 39 PM" src="https://github.com/user-attachments/assets/f8e50d7e-6d1d-4d63-b29f-b7b74b0ae634" />
 
@@ -15,7 +15,7 @@ Tools included in the MCP framework are
 - my_roster
 - league_rosters
   
-## How it works
+## Project Structure
 ```
 sleeper-mcp/
 ├── server.py        # contains MCP tools exposed to Claude
@@ -27,13 +27,20 @@ sleeper-mcp/
 ├── names.py         # name normalization
 ├── config.example.py # user specific details like username and fantasy league ID
 ├── requirements.txt 
-├── images/          # README screenshots
 └── LICENSE
 ```
 
+## Design Decisions
+
+- Only one file calls each API. sleeper.py and nba.py are the only files that use external API calls. If the API ever breaks, I only need to fix one file rather than a series of files if each file separately calls the API
+- scoring.py and stats.py are pure math modules, taking numbers in and out. They know nothing about what kinds of data I will be using them for. This makes it easy to verify whether the statistical methods are correct (I can test z-scores on arbitrary lists of numbers)
+- analysis.py is the central component that combines functions from all different files. Separating analysis.py from any of the individual components keeps the chain of dependencies one way. sleeper.py and nba.py shouldn't have to know that my project requires the other. This reduces the chance of circular imports happening among files.
+- server.py is deliberately thin with detailed doc-strings so that Claude knows when to call each tool. All the logic stays in analysis.py, so that tool descriptions can be reworded without changing the math
+
+
 ## Setup
 
-The prerequisites for the setup are Python 3.10 or higher, Git, and Claude Desktop
+The prerequisites for the setup are Python 3.10 or higher, Git, and Claude Desktop. Tested on macOS
 
 ### MacOS
 
@@ -111,7 +118,7 @@ If the file already has content, add the "mcpServers" block inside the existing 
       ]
     }
 ```
-under the MCP category. It should look something like this
+It should look something like this
 
 <img width="550" height="166" alt="Screenshot 2026-11-30 at 4 49 24 PM" src="https://github.com/user-attachments/assets/1ad88673-c919-47fa-be5e-9557a4804abe" />
 
@@ -148,8 +155,8 @@ Has KD been performing worse in the last 5 games compared to previous games?
 
 - Occasionally, Sleeper's reported box scores may differ from box scores reported from other sources such as the NBA API or ESPN (Anthony Davis on October 24th 2026 against the Bulls; Sleeper reports that he had 4 assists, while both the NBA API and ESPN report 5)
 
-- Stats currently use this season only which is a small sample size as a benchmark
-
+- Baselines use only this season's games, so samples are small early in the year.
+  
 ## Future Improvements
 
 - Add relevant technical/flagrant foul box score data
@@ -158,7 +165,7 @@ Has KD been performing worse in the last 5 games compared to previous games?
 
 - Include support for data from previous years
 
-- Write more trade related tools in analysis.py. Right now, our framework does not fully understand how to value players under the Sleeper lock in format (each player counts one locked game per week), especially in 2 for 1 trades (having 1 good player is generally better in this format than having two mid tier players). An example of a lopsided trade recommendation is included below:
+- Write more trade related tools in analysis.py. Right now, the framework does not fully understand how to value players under the Sleeper lock in format (each player counts one locked game per week), especially in 2 for 1 trades (having 1 good player is generally better in this format than having two mid tier players). An example of a lopsided trade recommendation is included below:
 
 <img width="693" height="718" alt="Screenshot 2026-11-29 at 10 01 48 PM" src="https://github.com/user-attachments/assets/016bede7-6097-4b57-be77-c71e87ec4ada" />
 
