@@ -225,3 +225,6 @@ players_cache.json
 
 # NBA stats cache
 cache/
+
+# user details
+config.py

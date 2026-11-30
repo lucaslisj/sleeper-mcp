@@ -1,0 +1,5 @@
+USERNAME = "your_sleeper_username"
+USER_ID = "your_sleeper_user_id"
+LEAGUE_ID = "your_league_id"
+SPORT = "nba"
+SEASON = "2026"
